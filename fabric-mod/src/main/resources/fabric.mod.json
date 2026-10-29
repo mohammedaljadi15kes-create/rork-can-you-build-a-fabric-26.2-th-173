@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "oreportal",
+  "version": "${version}",
+  "name": "Ore Portal",
+  "description": "Build a portal from six glowing ores and step into The Hollow Depths.",
+  "authors": ["steve"],
+  "license": "MIT",
+  "icon": "assets/oreportal/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.oreportal.OrePortal"]
+  },
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "~26.2",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

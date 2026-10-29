@@ -1,0 +1,3 @@
+{ "type": "minecraft:crafting_shaped",
+  "pattern": ["XXX"," S "," S "], "key": { "X": { "item": "oreportal:frost_shard" }, "S": { "item": "minecraft:stick" } },
+  "result": { "id": "oreportal:frost_pickaxe", "count": 1 } }

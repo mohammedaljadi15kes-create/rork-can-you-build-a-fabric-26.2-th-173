@@ -1,0 +1,4 @@
+{ "type": "minecraft:crafting_shaped",
+  "pattern": ["X","M","S"],
+  "key": { "X": { "item": "oreportal:void_crystal" }, "M": { "item": "oreportal:mythril_ingot" }, "S": { "item": "minecraft:stick" } },
+  "result": { "id": "oreportal:void_sword", "count": 1 } }

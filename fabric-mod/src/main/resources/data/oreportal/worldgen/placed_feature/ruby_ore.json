@@ -1,0 +1,12 @@
+{
+  "feature": "oreportal:ruby_ore",
+  "placement": [
+    { "type": "minecraft:count", "count": 6 },
+    { "type": "minecraft:in_square" },
+    { "type": "minecraft:height_range",
+      "distribution": { "type": "minecraft:trapezoid",
+        "min_inclusive": { "absolute": -20 },
+        "max_inclusive": { "absolute": 10 } } },
+    { "type": "minecraft:biome" }
+  ]
+}

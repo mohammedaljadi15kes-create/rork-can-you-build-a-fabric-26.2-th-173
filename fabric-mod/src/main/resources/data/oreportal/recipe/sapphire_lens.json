@@ -1,0 +1,4 @@
+{ "type": "minecraft:crafting_shaped",
+  "pattern": [" S ", "SGS", " S "],
+  "key": { "S": { "item": "oreportal:sapphire" }, "G": { "item": "minecraft:glass" } },
+  "result": { "id": "oreportal:sapphire_lens", "count": 1 } }

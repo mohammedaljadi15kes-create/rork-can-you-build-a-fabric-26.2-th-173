@@ -1,0 +1,4 @@
+{ "type": "minecraft:crafting_shaped",
+  "pattern": ["GSG","SPS","GSG"],
+  "key": { "S": { "item": "oreportal:sunstone" }, "G": { "item": "minecraft:glass" }, "P": { "item": "minecraft:torch" } },
+  "result": { "id": "oreportal:sun_lantern", "count": 1 } }

@@ -1,0 +1,12 @@
+{
+  "feature": "oreportal:void_crystal_ore",
+  "placement": [
+    { "type": "minecraft:count", "count": 1 },
+    { "type": "minecraft:in_square" },
+    { "type": "minecraft:height_range",
+      "distribution": { "type": "minecraft:trapezoid",
+        "min_inclusive": { "absolute": -64 },
+        "max_inclusive": { "absolute": -60 } } },
+    { "type": "minecraft:biome" }
+  ]
+}

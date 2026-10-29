@@ -1,0 +1,4 @@
+{ "type": "minecraft:smelting",
+  "ingredient": { "item": "oreportal:raw_mythril" },
+  "result": { "id": "oreportal:mythril_ingot" },
+  "experience": 1.0, "cookingtime": 200 }

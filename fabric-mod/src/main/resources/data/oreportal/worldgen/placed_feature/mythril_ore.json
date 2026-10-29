@@ -1,0 +1,12 @@
+{
+  "feature": "oreportal:mythril_ore",
+  "placement": [
+    { "type": "minecraft:count", "count": 2 },
+    { "type": "minecraft:in_square" },
+    { "type": "minecraft:height_range",
+      "distribution": { "type": "minecraft:trapezoid",
+        "min_inclusive": { "absolute": -60 },
+        "max_inclusive": { "absolute": -40 } } },
+    { "type": "minecraft:biome" }
+  ]
+}

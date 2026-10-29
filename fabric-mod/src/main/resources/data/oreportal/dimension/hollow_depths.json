@@ -1,0 +1,13 @@
+{
+  "type": "oreportal:hollow_depths",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "minecraft:overworld",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        { "biome": "minecraft:the_void", "parameters": { "temperature": 0, "humidity": 0, "continentalness": 0, "erosion": 0, "depth": 0, "weirdness": 0, "offset": 0 } }
+      ]
+    }
+  }
+}

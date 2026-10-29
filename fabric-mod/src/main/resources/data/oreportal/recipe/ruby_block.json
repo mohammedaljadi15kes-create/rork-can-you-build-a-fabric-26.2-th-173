@@ -1,0 +1,3 @@
+{ "type": "minecraft:crafting_shaped",
+  "pattern": ["XXX","XXX","XXX"], "key": { "X": { "item": "oreportal:ruby" } },
+  "result": { "id": "oreportal:ruby_block", "count": 1 } }
