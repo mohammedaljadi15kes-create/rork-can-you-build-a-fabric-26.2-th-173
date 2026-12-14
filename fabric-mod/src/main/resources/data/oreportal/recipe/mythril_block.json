@@ -1,3 +1,15 @@
-{ "type": "minecraft:crafting_shaped",
-  "pattern": ["XXX","XXX","XXX"], "key": { "X": { "item": "oreportal:mythril_ingot" } },
-  "result": { "id": "oreportal:mythril_block", "count": 1 } }
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": "oreportal:mythril_ingot"
+  },
+  "result": {
+    "id": "oreportal:mythril_block",
+    "count": 1
+  }
+}

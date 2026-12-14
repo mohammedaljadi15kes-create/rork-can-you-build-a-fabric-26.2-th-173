@@ -1,4 +1,17 @@
-{ "type": "minecraft:crafting_shaped",
-  "pattern": ["MMM","MOE","MMM"],
-  "key": { "M": { "item": "oreportal:mythril_ingot" }, "O": { "item": "minecraft:obsidian" }, "E": { "item": "minecraft:ender_pearl" } },
-  "result": { "id": "oreportal:portal_keystone", "count": 1 } }
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MMM",
+    "MOE",
+    "MMM"
+  ],
+  "key": {
+    "M": "oreportal:mythril_ingot",
+    "O": "minecraft:obsidian",
+    "E": "minecraft:ender_pearl"
+  },
+  "result": {
+    "id": "oreportal:portal_keystone",
+    "count": 1
+  }
+}

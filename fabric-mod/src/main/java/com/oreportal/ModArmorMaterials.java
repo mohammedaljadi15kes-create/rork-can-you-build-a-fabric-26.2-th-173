@@ -1,51 +1,29 @@
 package com.oreportal;
 
-import net.minecraft.item.ArmorItem;
-import net.minecraft.item.ArmorMaterial;
-import net.minecraft.item.Items;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.RegistryKeys;
-import net.minecraft.registry.entry.RegistryEntry;
-import net.minecraft.sound.SoundEvents;
-import net.minecraft.util.Identifier;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.EquipmentAssets;
 
-import java.util.EnumMap;
-import java.util.List;
+import java.util.Map;
 
-/**
- * Mythril armor material.
- *
- * NOTE: ArmorMaterial became a record around 1.21.x (protection EnumMap,
- * enchantability, equip sound, repair item supplier, layers, toughness,
- * knockback resistance). If 26.2's mappings differ, adjust here.
- */
 public final class ModArmorMaterials {
-    private ModArmorMaterials() {}
+	private ModArmorMaterials() {}
 
-    public static final RegistryEntry<ArmorMaterial> MYTHRIL = register("mythril");
+	private static final TagKey<Item> REPAIRS_MYTHRIL =
+			TagKey.create(Registries.ITEM, OrePortal.id("repairs_mythril"));
 
-    private static RegistryEntry<ArmorMaterial> register(String id) {
-        Identifier identifier = OrePortal.id(id);
-        RegistryKey<ArmorMaterial> key = RegistryKey.of(RegistryKeys.ARMOR_MATERIAL, identifier);
-
-        EnumMap<ArmorItem.Type, Integer> defense = new EnumMap<>(ArmorItem.Type.class);
-        defense.put(ArmorItem.Type.BOOTS, 3);
-        defense.put(ArmorItem.Type.LEGGINGS, 6);
-        defense.put(ArmorItem.Type.CHESTPLATE, 8);
-        defense.put(ArmorItem.Type.HELMET, 3);
-        defense.put(ArmorItem.Type.BODY, 8);
-
-        ArmorMaterial material = new ArmorMaterial(
-                defense,
-                16,
-                SoundEvents.ITEM_ARMOR_EQUIP_DIAMOND,
-                () -> Items.DIAMOND,
-                List.of(new ArmorMaterial.Layer(identifier)),
-                3.0f,
-                0.1f
-        );
-        return Registry.registerReference(Registries.ARMOR_MATERIAL, key, material);
-    }
+	public static final ArmorMaterial MYTHRIL = new ArmorMaterial(
+			35,
+			Map.of(ArmorType.BOOTS, 3, ArmorType.LEGGINGS, 6, ArmorType.CHESTPLATE, 8, ArmorType.HELMET, 3, ArmorType.BODY, 8),
+			16,
+			SoundEvents.ARMOR_EQUIP_DIAMOND,
+			3.0f,
+			0.1f,
+			REPAIRS_MYTHRIL,
+			ResourceKey.create(EquipmentAssets.ROOT_ID, OrePortal.id("mythril")));
 }

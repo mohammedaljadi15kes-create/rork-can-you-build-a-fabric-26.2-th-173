@@ -1,0 +1,17 @@
+{
+  "values": [
+    "oreportal:ruby_ore",
+    "oreportal:sapphire_ore",
+    "oreportal:frost_ore",
+    "oreportal:sunstone_ore",
+    "oreportal:mythril_ore",
+    "oreportal:void_crystal_ore",
+    "oreportal:ruby_block",
+    "oreportal:sapphire_block",
+    "oreportal:frost_block",
+    "oreportal:sunstone_block",
+    "oreportal:mythril_block",
+    "oreportal:void_block",
+    "oreportal:sun_lantern"
+  ]
+}
