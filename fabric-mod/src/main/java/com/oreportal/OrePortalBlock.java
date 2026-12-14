@@ -52,15 +52,8 @@ public class OrePortalBlock extends Block {
 		}
 
 		player.setPortalCooldown(COOLDOWN_TICKS);
-		BlockPos.MutableBlockPos cursor = player.blockPosition().mutable();
-		// Search upwards for a safe landing: solid floor with two air blocks above.
-		for (int y = target.getMinY() + 40; y < target.getMaxY() - 2; y++) {
-			cursor.setY(y);
-			if (!target.isEmptyBlock(cursor) && target.isEmptyBlock(cursor.above()) && target.isEmptyBlock(cursor.above(2))) {
-				player.teleportTo(target, cursor.getX() + 0.5, y + 1, cursor.getZ() + 0.5,
-						Set.of(), player.getYRot(), player.getXRot(), true);
-				return;
-			}
-		}
+		BlockPos landing = ReturnPortal.arrive(target, pos);
+		player.teleportTo(target, landing.getX() + 0.5, landing.getY(), landing.getZ() + 0.5,
+				Set.of(), player.getYRot(), player.getXRot(), true);
 	}
 }
