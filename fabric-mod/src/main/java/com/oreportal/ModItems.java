@@ -21,6 +21,8 @@ public final class ModItems {
 	public static final Item RAW_MYTHRIL = register("raw_mythril", p -> p);
 	public static final Item MYTHRIL_INGOT = register("mythril_ingot", p -> p);
 	public static final Item VOID_CRYSTAL = register("void_crystal", Item.Properties::fireResistant);
+	public static final Item VOID_SILK = register("void_silk", p -> p);
+	public static final Item CRAWLER_EYE = register("crawler_eye", p -> p);
 	public static final Item SAPPHIRE_LENS = register("sapphire_lens", p -> p);
 	public static final Item PORTAL_KEYSTONE = register("portal_keystone", Item.Properties::fireResistant);
 
@@ -48,6 +50,8 @@ public final class ModItems {
 			out.accept(RAW_MYTHRIL);
 			out.accept(MYTHRIL_INGOT);
 			out.accept(VOID_CRYSTAL);
+			out.accept(VOID_SILK);
+			out.accept(CRAWLER_EYE);
 		});
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(out -> {
 			out.accept(RUBY_SWORD);

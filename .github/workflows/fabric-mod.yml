@@ -25,14 +25,24 @@ jobs:
         with:
           name: oreportal-jar
           path: fabric-mod/build/libs/
-      - name: Start a test server
+      - name: Start a test server and summon a Void Crawler
         run: |
           mkdir -p run && echo eula=true > run/eula.txt
-          (timeout 600 gradle runServer --no-daemon --args=nogui > server.log 2>&1 &)
+          rm -f cmd && mkfifo cmd
+          (tail -f cmd | timeout 600 gradle runServer --no-daemon --args=nogui > server.log 2>&1 &)
           for i in $(seq 1 120); do
             sleep 5
             grep -qE 'Done \(|BUILD FAILED|Failed to start|Crash' server.log && break
           done
-          grep -nE 'ERROR|WARN.*oreportal|Exception|Caused by|oreportal|Done \(' server.log | head -80
           grep -q 'Done (' server.log
-          ! grep -E 'ERROR.*oreportal|Couldn.t parse|Parsing error' server.log
+          echo "execute in oreportal:hollow_depths run summon oreportal:void_crawler 0 100 0" > cmd
+          sleep 5
+          echo "execute in oreportal:hollow_depths run loot spawn 0 100 0 loot oreportal:entities/void_crawler" > cmd
+          sleep 5
+          echo "execute in oreportal:hollow_depths run kill @e[type=oreportal:void_crawler]" > cmd
+          sleep 3
+          echo stop > cmd
+          sleep 8
+          grep -nE 'ERROR|WARN.*oreportal|Exception|Caused by|oreportal|Summoned|Killed|Done \(' server.log | head -80
+          grep -q 'Summoned new Void Crawler' server.log
+          ! grep -E 'ERROR.*oreportal|Couldn.t parse|Parsing error|Unknown (loot|entity)' server.log
