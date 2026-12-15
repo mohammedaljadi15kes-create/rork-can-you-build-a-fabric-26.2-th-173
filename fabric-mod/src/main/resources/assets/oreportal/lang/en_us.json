@@ -32,5 +32,6 @@
   "item.oreportal.mythril_boots": "Mythril Boots",
   "item.oreportal.void_silk": "Void Silk",
   "item.oreportal.crawler_eye": "Crawler Eye",
-  "entity.oreportal.void_crawler": "Void Crawler"
+  "entity.oreportal.void_crawler": "Void Crawler",
+  "item.oreportal.void_crawler_spawn_egg": "Void Crawler Spawn Egg"
 }
