@@ -31,14 +31,16 @@ gradle runServer    # starts a test server
 
 - **Ores:** Ruby, Sapphire, Frost, Mythril, Void Crystal (Overworld) and Sunstone (Nether), with matching storage blocks, plus the Sun Lantern and Void Block.
 - **Tools and weapons:** Ruby Sword, Frost Pickaxe, Mythril Pickaxe and Voidblade.
-- **Mythril armor:** wearing the full set gives night vision at or below Y 0.
+- **Mythril armor:** wearing the full set gives night vision at or below Y 0 and reduces Void Crawler damage.
+- **Void Crawler:** a fast hostile mob in The Hollow Depths. It blinks behind you every 6 seconds and gives you Darkness. Sun Lanterns and Sunstone Blocks stop it spawning nearby, Ruby Swords do +1 damage to it, and the full Mythril set cuts its damage by 30%. It drops Void Silk, Crawler Eyes and sometimes a Void Crystal.
+- **Voidblade:** a quarter of hits send the target flying 3 blocks back.
 - **Hollow Depths:** a dimension defined in `data/oreportal/dimension*`, using vanilla Overworld terrain for now.
 
 ## Known limits
 
 - This version has been built and started on a test server, but not played through in game.
 - The portal only works when the frame runs east to west, and it stays lit if the frame is broken.
-- The Voidblade knockback and the Mythril set's damage reduction are not wired up yet.
+- The Voidblade knockback is new and untested in game.
 - The Mythril armor uses vanilla diamond armor textures. Item and block textures are 16x16 placeholders and need real pixel art.
-- Void Crawlers (the mob, its AI and its drops) are not implemented.
+- The Void Crawler uses the vanilla spider model with a dark skin and has no spawn egg yet (use `/summon oreportal:void_crawler`).
 - Arriving in The Hollow Depths for the first time clears a small area for the return portal.

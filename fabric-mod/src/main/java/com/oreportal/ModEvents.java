@@ -1,5 +1,6 @@
 package com.oreportal;
 
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.core.BlockPos;
@@ -12,7 +13,9 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 
@@ -45,6 +48,17 @@ public final class ModEvents {
 		});
 
 		ServerTickEvents.END_SERVER_TICK.register(VoidCrawlerSpawner::tick);
+
+		// Voidblade: a quarter of hits teleport the target 3 blocks straight back.
+		ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, baseDamage, damageTaken, blocked) -> {
+			if (blocked || !(source.getEntity() instanceof Player attacker)
+					|| !attacker.getItemBySlot(EquipmentSlot.MAINHAND).is(ModItems.VOIDBLADE)
+					|| entity.getRandom().nextFloat() >= 0.25f) {
+				return;
+			}
+			Vec3 away = entity.position().subtract(attacker.position()).multiply(1, 0, 1).normalize().scale(3.0);
+			entity.randomTeleport(entity.getX() + away.x, entity.getY(), entity.getZ() + away.z, true);
+		});
 
 		// Night vision at or below Y 0 with the full Mythril set.
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
