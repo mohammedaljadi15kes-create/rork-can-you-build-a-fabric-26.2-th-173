@@ -1,91 +1,82 @@
 package com.oreportal;
 
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.minecraft.item.ArmorItem;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemGroups;
-import net.minecraft.item.PickaxeItem;
-import net.minecraft.item.SwordItem;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.RegistryKeys;
-import net.minecraft.util.Identifier;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.equipment.ArmorType;
+
+import java.util.function.UnaryOperator;
 
 public final class ModItems {
-    private ModItems() {}
+	private ModItems() {}
 
-    // Gems, shards, raws, ingots
-    public static final Item RUBY = register("ruby", new Item.Settings());
-    public static final Item SAPPHIRE = register("sapphire", new Item.Settings());
-    public static final Item FROST_SHARD = register("frost_shard", new Item.Settings());
-    public static final Item SUNSTONE = register("sunstone", new Item.Settings());
-    public static final Item RAW_MYTHRIL = register("raw_mythril", new Item.Settings());
-    public static final Item MYTHRIL_INGOT = register("mythril_ingot", new Item.Settings());
-    public static final Item VOID_CRYSTAL = register("void_crystal", new Item.Settings().fireproof());
-    public static final Item SAPPHIRE_LENS = register("sapphire_lens", new Item.Settings());
-    public static final Item PORTAL_KEYSTONE = register("portal_keystone", new Item.Settings().fireproof());
+	public static final Item RUBY = register("ruby", p -> p);
+	public static final Item SAPPHIRE = register("sapphire", p -> p);
+	public static final Item FROST_SHARD = register("frost_shard", p -> p);
+	public static final Item SUNSTONE = register("sunstone", p -> p);
+	public static final Item RAW_MYTHRIL = register("raw_mythril", p -> p);
+	public static final Item MYTHRIL_INGOT = register("mythril_ingot", p -> p);
+	public static final Item VOID_CRYSTAL = register("void_crystal", Item.Properties::fireResistant);
+	public static final Item SAPPHIRE_LENS = register("sapphire_lens", p -> p);
+	public static final Item PORTAL_KEYSTONE = register("portal_keystone", Item.Properties::fireResistant);
 
-    // Tools
-    public static final Item RUBY_SWORD = register("ruby_sword",
-            new SwordItem(ModToolMaterials.RUBY, 4f, -2.2f, new Item.Settings()));
-    public static final Item FROST_PICKAXE = register("frost_pickaxe",
-            new PickaxeItem(ModToolMaterials.FROST, 1f, -2.8f, new Item.Settings()));
-    public static final Item MYTHRIL_PICKAXE = register("mythril_pickaxe",
-            new PickaxeItem(ModToolMaterials.MYTHRIL, 1f, -2.8f, new Item.Settings()));
-    public static final Item VOIDBLADE = register("void_sword",
-            new SwordItem(ModToolMaterials.VOID, 5f, -2.2f, new Item.Settings().fireproof()));
+	public static final Item RUBY_SWORD = register("ruby_sword", p -> p.sword(ModToolMaterials.RUBY, 4f, -2.2f));
+	public static final Item FROST_PICKAXE = register("frost_pickaxe", p -> p.pickaxe(ModToolMaterials.FROST, 1f, -2.8f));
+	public static final Item MYTHRIL_PICKAXE = register("mythril_pickaxe", p -> p.pickaxe(ModToolMaterials.MYTHRIL, 1f, -2.8f));
+	public static final Item VOIDBLADE = register("void_sword", p -> p.sword(ModToolMaterials.VOID, 5f, -2.2f).fireResistant());
 
-    // Armor
-    public static final Item MYTHRIL_HELMET = register("mythril_helmet",
-            new ArmorItem(ModArmorMaterials.MYTHRIL, ArmorItem.Type.HELMET, new Item.Settings()));
-    public static final Item MYTHRIL_CHESTPLATE = register("mythril_chestplate",
-            new ArmorItem(ModArmorMaterials.MYTHRIL, ArmorItem.Type.CHESTPLATE, new Item.Settings()));
-    public static final Item MYTHRIL_LEGGINGS = register("mythril_leggings",
-            new ArmorItem(ModArmorMaterials.MYTHRIL, ArmorItem.Type.LEGGINGS, new Item.Settings()));
-    public static final Item MYTHRIL_BOOTS = register("mythril_boots",
-            new ArmorItem(ModArmorMaterials.MYTHRIL, ArmorItem.Type.BOOTS, new Item.Settings()));
+	public static final Item MYTHRIL_HELMET = register("mythril_helmet", p -> p.humanoidArmor(ModArmorMaterials.MYTHRIL, ArmorType.HELMET));
+	public static final Item MYTHRIL_CHESTPLATE = register("mythril_chestplate", p -> p.humanoidArmor(ModArmorMaterials.MYTHRIL, ArmorType.CHESTPLATE));
+	public static final Item MYTHRIL_LEGGINGS = register("mythril_leggings", p -> p.humanoidArmor(ModArmorMaterials.MYTHRIL, ArmorType.LEGGINGS));
+	public static final Item MYTHRIL_BOOTS = register("mythril_boots", p -> p.humanoidArmor(ModArmorMaterials.MYTHRIL, ArmorType.BOOTS));
 
-    private static Item register(String name, Item.Settings settings) {
-        Identifier id = OrePortal.id(name);
-        RegistryKey<Item> key = RegistryKey.of(RegistryKeys.ITEM, id);
-        Item item = new Item(settings.registryKey(key));
-        Registry.register(Registries.ITEM, key, item);
-        return item;
-    }
+	private static Item register(String name, UnaryOperator<Item.Properties> setup) {
+		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, OrePortal.id(name));
+		return Registry.register(BuiltInRegistries.ITEM, key, new Item(setup.apply(new Item.Properties().setId(key))));
+	}
 
-    private static Item register(String name, Item item) {
-        Identifier id = OrePortal.id(name);
-        RegistryKey<Item> key = RegistryKey.of(RegistryKeys.ITEM, id);
-        // Wrap already-constructed tool/armor items under the right key.
-        Item registered = new Item(((Item.Settings) item.getSettings()).registryKey(key));
-        Registry.register(Registries.ITEM, key, registered);
-        return registered;
-    }
-
-    static void initialize() {
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).accept(entries -> {
-            entries.add(RUBY);
-            entries.add(SAPPHIRE);
-            entries.add(FROST_SHARD);
-            entries.add(SUNSTONE);
-            entries.add(RAW_MYTHRIL);
-            entries.add(MYTHRIL_INGOT);
-            entries.add(VOID_CRYSTAL);
-        });
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT).accept(entries -> {
-            entries.add(RUBY_SWORD);
-            entries.add(VOIDBLADE);
-            entries.add(MYTHRIL_HELMET);
-            entries.add(MYTHRIL_CHESTPLATE);
-            entries.add(MYTHRIL_LEGGINGS);
-            entries.add(MYTHRIL_BOOTS);
-        });
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).accept(entries -> {
-            entries.add(FROST_PICKAXE);
-            entries.add(MYTHRIL_PICKAXE);
-            entries.add(SAPPHIRE_LENS);
-            entries.add(PORTAL_KEYSTONE);
-        });
-    }
+	static void initialize() {
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(out -> {
+			out.accept(RUBY);
+			out.accept(SAPPHIRE);
+			out.accept(FROST_SHARD);
+			out.accept(SUNSTONE);
+			out.accept(RAW_MYTHRIL);
+			out.accept(MYTHRIL_INGOT);
+			out.accept(VOID_CRYSTAL);
+		});
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(out -> {
+			out.accept(RUBY_SWORD);
+			out.accept(VOIDBLADE);
+			out.accept(MYTHRIL_HELMET);
+			out.accept(MYTHRIL_CHESTPLATE);
+			out.accept(MYTHRIL_LEGGINGS);
+			out.accept(MYTHRIL_BOOTS);
+		});
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(out -> {
+			out.accept(FROST_PICKAXE);
+			out.accept(MYTHRIL_PICKAXE);
+			out.accept(SAPPHIRE_LENS);
+			out.accept(PORTAL_KEYSTONE);
+		});
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(out -> {
+			out.accept(ModBlocks.RUBY_ORE);
+			out.accept(ModBlocks.SAPPHIRE_ORE);
+			out.accept(ModBlocks.FROST_ORE);
+			out.accept(ModBlocks.SUNSTONE_ORE);
+			out.accept(ModBlocks.MYTHRIL_ORE);
+			out.accept(ModBlocks.VOID_CRYSTAL_ORE);
+			out.accept(ModBlocks.RUBY_BLOCK);
+			out.accept(ModBlocks.SAPPHIRE_BLOCK);
+			out.accept(ModBlocks.FROST_BLOCK);
+			out.accept(ModBlocks.SUNSTONE_BLOCK);
+			out.accept(ModBlocks.MYTHRIL_BLOCK);
+			out.accept(ModBlocks.VOID_BLOCK);
+			out.accept(ModBlocks.SUN_LANTERN);
+		});
+	}
 }

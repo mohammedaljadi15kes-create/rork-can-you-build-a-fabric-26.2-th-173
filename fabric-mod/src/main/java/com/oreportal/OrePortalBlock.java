@@ -1,82 +1,59 @@
 package com.oreportal;
 
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.ShapeContext;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.server.network.ServerPlayerEntity;
-import net.minecraft.server.world.ServerWorld;
-import net.minecraft.util.function.BooleanBiFunction;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Direction;
-import net.minecraft.util.shape.VoxelShape;
-import net.minecraft.util.shape.VoxelShapes;
-import net.minecraft.world.World;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
-import java.util.Map;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.Set;
 
-/**
- * The ignited portal interior. Walking into it teleports between the Overworld
- * and The Hollow Depths. Standing in it for 3 seconds (60 ticks) triggers the trip.
- */
+/** The ignited portal interior: moves players between the Overworld and The Hollow Depths. */
 public class OrePortalBlock extends Block {
-    private static final VoxelShape EMPTY_INTERIOR = VoxelShapes.combineAndSimplify(
-            VoxelShapes.fullCube(), VoxelShapes.empty(), BooleanBiFunction.AND);
-    private static final int COOLDOWN_TICKS = 100;
-    private static final Map<UUID, Long> LAST_TELEPORT = new ConcurrentHashMap<>();
+	private static final int COOLDOWN_TICKS = 100;
 
-    public OrePortalBlock(Settings settings) {
-        super(settings);
-    }
+	public OrePortalBlock(Properties properties) {
+		super(properties);
+	}
 
-    @Override
-    protected VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
-        return EMPTY_INTERIOR;
-    }
+	@Override
+	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+		return Shapes.block();
+	}
 
-    @Override
-    protected void onEntityCollision(BlockState state, World world, BlockPos pos, Entity entity) {
-        if (!(world instanceof ServerWorld serverWorld) || !(entity instanceof ServerPlayerEntity player)) {
-            return;
-        }
-        long now = serverWorld.getTime();
-        Long last = LAST_TELEPORT.get(player.getUuid());
-        if (last != null && now - last < COOLDOWN_TICKS) {
-            return;
-        }
+	@Override
+	protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity,
+			InsideBlockEffectApplier effects, boolean isPrecise) {
+		if (!(level instanceof ServerLevel serverLevel) || !(entity instanceof ServerPlayer player)) {
+			return;
+		}
+		if (player.isOnPortalCooldown()) {
+			player.setPortalCooldown(COOLDOWN_TICKS);
+			return;
+		}
 
-        ServerWorld target;
-        if (serverWorld.getRegistryKey().equals(World.OVERWORLD)) {
-            target = serverWorld.getServer().getWorld(HollowDepthsWorld.HOLLOW_DEPTHS_KEY);
-        } else if (serverWorld.getRegistryKey().equals(HollowDepthsWorld.HOLLOW_DEPTHS_KEY)) {
-            target = serverWorld.getServer().getWorld(World.OVERWORLD);
-        } else {
-            return;
-        }
-        if (target == null) {
-            return;
-        }
+		ServerLevel target;
+		if (serverLevel.dimension() == Level.OVERWORLD) {
+			target = serverLevel.getServer().getLevel(HollowDepthsWorld.HOLLOW_DEPTHS_KEY);
+		} else if (serverLevel.dimension() == HollowDepthsWorld.HOLLOW_DEPTHS_KEY) {
+			target = serverLevel.getServer().getLevel(Level.OVERWORLD);
+		} else {
+			return;
+		}
+		if (target == null) {
+			return;
+		}
 
-        BlockPos.Mutable cursor = new BlockPos.Mutable(player.getBlockX(), target.getBottomY() + 40, player.getBlockZ());
-        // Search upwards for a safe landing: solid floor with two air blocks above.
-        for (int y = target.getBottomY() + 40; y < target.getTopYInclusive() - 2; y++) {
-            cursor.setY(y);
-            if (!target.isAir(cursor) && target.isAir(cursor.up()) && target.isAir(cursor.up(2))) {
-                player.teleport(target, cursor.getX() + 0.5, cursor.getY() + 1, cursor.getZ() + 0.5, player.getYaw(), player.getPitch());
-                LAST_TELEPORT.put(player.getUuid(), now);
-                return;
-            }
-        }
-        LAST_TELEPORT.put(player.getUuid(), now);
-    }
-
-    // Direction.Axis import kept for frame scanning helpers shared with ModEvents.
-    @SuppressWarnings("unused")
-    private static Direction.Axis unused() { return Direction.Axis.X; }
-
-    @SuppressWarnings("unused")
-    private static PlayerEntity unused2(PlayerEntity p) { return p; }
+		player.setPortalCooldown(COOLDOWN_TICKS);
+		BlockPos landing = ReturnPortal.arrive(target, pos);
+		player.teleportTo(target, landing.getX() + 0.5, landing.getY(), landing.getZ() + 0.5,
+				Set.of(), player.getYRot(), player.getXRot(), true);
+	}
 }
