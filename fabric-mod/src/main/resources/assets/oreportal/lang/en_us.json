@@ -29,5 +29,8 @@
   "item.oreportal.mythril_helmet": "Mythril Helmet",
   "item.oreportal.mythril_chestplate": "Mythril Chestplate",
   "item.oreportal.mythril_leggings": "Mythril Leggings",
-  "item.oreportal.mythril_boots": "Mythril Boots"
+  "item.oreportal.mythril_boots": "Mythril Boots",
+  "item.oreportal.void_silk": "Void Silk",
+  "item.oreportal.crawler_eye": "Crawler Eye",
+  "entity.oreportal.void_crawler": "Void Crawler"
 }

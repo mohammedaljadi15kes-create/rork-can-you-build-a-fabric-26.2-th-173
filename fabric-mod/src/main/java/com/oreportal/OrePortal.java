@@ -27,6 +27,7 @@ public class OrePortal implements ModInitializer {
 	public void onInitialize() {
 		ModBlocks.initialize();
 		ModItems.initialize();
+		ModEntities.initialize();
 		ModEvents.initialize();
 
 		for (String name : new String[] {"ruby_ore", "sapphire_ore", "frost_ore", "mythril_ore", "void_crystal_ore"}) {

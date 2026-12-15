@@ -44,6 +44,8 @@ public final class ModEvents {
 			return InteractionResult.SUCCESS;
 		});
 
+		ServerTickEvents.END_SERVER_TICK.register(VoidCrawlerSpawner::tick);
+
 		// Night vision at or below Y 0 with the full Mythril set.
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
